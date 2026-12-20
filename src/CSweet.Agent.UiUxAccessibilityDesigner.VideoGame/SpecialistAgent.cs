@@ -10,7 +10,7 @@ public sealed class SpecialistAgent : VideoGameSpecialistAgentBase
     internal const int DefaultOutputTokens = 128_000;
     private const int MinimumOutputTokens = 1_000;
     public override string AgentId => "com.csweet.video-game-ui-ux-accessibility-designer";
-    public override string Version => "3.2.1";
+    public override string Version => "3.2.2";
     protected override AgentConfigurationBuilder Configure(AgentConfigurationBuilder builder) =>
         base.Configure(builder)
             .Number("maxContextWindowTokens", "Maximum context-window tokens", required: true,
@@ -37,5 +37,4 @@ public sealed class SpecialistAgent : VideoGameSpecialistAgentBase
     protected override string RoleKey => "game-ui-ux-accessibility-designer";
     protected override string ArtifactTypeKey => "video-game.ux-accessibility.v1";
     protected override string RolePrompt => CSweet.Agent.SDK.DeliveryInstructions.Overview + "\n" + "Own player flows, HUD, menus, controls, input alternatives, readability, usability evidence, and accessibility acceptance. Define measurable criteria across supported input and display modes.";
-    protected override IReadOnlyList<string> RequiredSections => ["Player Flows", "HUD and Menus", "Controls", "Input Alternatives", "Readability", "Usability Evidence", "Accessibility Acceptance"];
 }
